@@ -1,0 +1,96 @@
+# Development Environment Configuration
+
+environment: dev
+region: us-east-1
+account_id: "320644769527"  # Your AWS account ID
+
+# VPC Configuration
+vpc:
+  cidr: "10.0.0.0/16"
+  max_azs: 3
+  nat_gateways: 1
+
+# Lambda Configuration
+lambda:
+  runtime: python3.11
+  memory_size: 512
+  timeout: 300
+  reserved_concurrent_executions: 10
+  log_retention_days: 7
+
+# API Gateway Configuration
+api_gateway:
+  throttle_rate_limit: 100
+  throttle_burst_limit: 200
+  log_level: INFO
+
+# S3 Configuration
+s3:
+  raw_data_bucket: etl-raw-data-dev-320644769527
+  processed_data_bucket: etl-processed-data-dev-320644769527
+  athena_results_bucket: etl-athena-results-dev-320644769527
+  logs_bucket: etl-logs-dev-320644769527
+  lifecycle_days: 30
+
+# DynamoDB Configuration
+dynamodb:
+  idempotency_table: etl-idempotency-dev
+  billing_mode: PAY_PER_REQUEST
+  ttl_attribute: ttl
+
+# EventBridge Configuration
+eventbridge:
+  event_bus_name: etl-event-bus-dev
+
+# SQS Configuration
+sqs:
+  visibility_timeout: 300
+  message_retention_period: 1209600  # 14 days
+  max_receive_count: 3
+
+# SNS Configuration
+sns:
+  critical_errors_topic: etl-critical-errors-dev
+  validation_errors_topic: etl-validation-errors-dev
+  operational_errors_topic: etl-operational-errors-dev
+
+# Kafka Configuration
+kafka:
+  cluster_name: etl-kafka-dev
+  broker_count: 3
+  instance_type: kafka.t3.small
+  topics:
+    api_responses:
+      name: api-responses-dev
+      partitions: 10
+      replication_factor: 3
+      retention_ms: 604800000  # 7 days
+    etl_events:
+      name: etl-events-dev
+      partitions: 10
+      replication_factor: 3
+      retention_ms: 604800000
+
+# Glue Configuration
+glue:
+  database_name: etl_catalog_dev
+  max_concurrent_runs: 5
+  worker_type: G.1X
+  number_of_workers: 2
+
+# CloudWatch Configuration
+cloudwatch:
+  log_retention_days: 7
+  alarm_email: dev-team@example.com
+
+# Step Functions Configuration
+step_functions:
+  log_level: ALL
+  tracing_enabled: true
+
+# Tags
+tags:
+  Project: event-driven-etl-api
+  Environment: dev
+  ManagedBy: cdk
+  CostCenter: engineering

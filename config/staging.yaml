@@ -1,0 +1,96 @@
+# Staging Environment Configuration
+
+environment: staging
+region: us-east-1
+account_id: "123456789012"  # Replace with your AWS account ID
+
+# VPC Configuration
+vpc:
+  cidr: "10.1.0.0/16"
+  max_azs: 3
+  nat_gateways: 2
+
+# Lambda Configuration
+lambda:
+  runtime: python3.11
+  memory_size: 1024
+  timeout: 600
+  reserved_concurrent_executions: 50
+  log_retention_days: 30
+
+# API Gateway Configuration
+api_gateway:
+  throttle_rate_limit: 500
+  throttle_burst_limit: 1000
+  log_level: INFO
+
+# S3 Configuration
+s3:
+  raw_data_bucket: etl-raw-data-staging
+  processed_data_bucket: etl-processed-data-staging
+  athena_results_bucket: etl-athena-results-staging
+  logs_bucket: etl-logs-staging
+  lifecycle_days: 90
+
+# DynamoDB Configuration
+dynamodb:
+  idempotency_table: etl-idempotency-staging
+  billing_mode: PAY_PER_REQUEST
+  ttl_attribute: ttl
+
+# EventBridge Configuration
+eventbridge:
+  event_bus_name: etl-event-bus-staging
+
+# SQS Configuration
+sqs:
+  visibility_timeout: 300
+  message_retention_period: 1209600  # 14 days
+  max_receive_count: 3
+
+# SNS Configuration
+sns:
+  critical_errors_topic: etl-critical-errors-staging
+  validation_errors_topic: etl-validation-errors-staging
+  operational_errors_topic: etl-operational-errors-staging
+
+# Kafka Configuration
+kafka:
+  cluster_name: etl-kafka-staging
+  broker_count: 3
+  instance_type: kafka.m5.large
+  topics:
+    api_responses:
+      name: api-responses-staging
+      partitions: 20
+      replication_factor: 3
+      retention_ms: 604800000  # 7 days
+    etl_events:
+      name: etl-events-staging
+      partitions: 20
+      replication_factor: 3
+      retention_ms: 604800000
+
+# Glue Configuration
+glue:
+  database_name: etl_catalog_staging
+  max_concurrent_runs: 10
+  worker_type: G.1X
+  number_of_workers: 5
+
+# CloudWatch Configuration
+cloudwatch:
+  log_retention_days: 30
+  alarm_email: staging-team@example.com
+
+# Step Functions Configuration
+step_functions:
+  log_level: ALL
+  tracing_enabled: true
+
+# Tags
+tags:
+  Project: event-driven-etl-api
+  Environment: staging
+  ManagedBy: cdk
+  CostCenter: engineering

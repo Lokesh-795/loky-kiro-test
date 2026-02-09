@@ -1,0 +1,105 @@
+# Production Environment Configuration
+
+environment: prod
+region: us-east-1
+account_id: "123456789012"  # Replace with your AWS account ID
+
+# VPC Configuration
+vpc:
+  cidr: "10.2.0.0/16"
+  max_azs: 3
+  nat_gateways: 3
+
+# Lambda Configuration
+lambda:
+  runtime: python3.11
+  memory_size: 2048
+  timeout: 900
+  reserved_concurrent_executions: 100
+  log_retention_days: 90
+  provisioned_concurrency: 10  # For critical functions
+
+# API Gateway Configuration
+api_gateway:
+  throttle_rate_limit: 1000
+  throttle_burst_limit: 5000
+  log_level: ERROR
+
+# S3 Configuration
+s3:
+  raw_data_bucket: etl-raw-data-prod
+  processed_data_bucket: etl-processed-data-prod
+  athena_results_bucket: etl-athena-results-prod
+  logs_bucket: etl-logs-prod
+  lifecycle_days: 365
+  versioning_enabled: true
+
+# DynamoDB Configuration
+dynamodb:
+  idempotency_table: etl-idempotency-prod
+  billing_mode: PAY_PER_REQUEST
+  ttl_attribute: ttl
+  point_in_time_recovery: true
+
+# EventBridge Configuration
+eventbridge:
+  event_bus_name: etl-event-bus-prod
+
+# SQS Configuration
+sqs:
+  visibility_timeout: 300
+  message_retention_period: 1209600  # 14 days
+  max_receive_count: 3
+
+# SNS Configuration
+sns:
+  critical_errors_topic: etl-critical-errors-prod
+  validation_errors_topic: etl-validation-errors-prod
+  operational_errors_topic: etl-operational-errors-prod
+
+# Kafka Configuration
+kafka:
+  cluster_name: etl-kafka-prod
+  broker_count: 6
+  instance_type: kafka.m5.xlarge
+  topics:
+    api_responses:
+      name: api-responses-prod
+      partitions: 50
+      replication_factor: 3
+      retention_ms: 604800000  # 7 days
+    etl_events:
+      name: etl-events-prod
+      partitions: 50
+      replication_factor: 3
+      retention_ms: 604800000
+
+# Glue Configuration
+glue:
+  database_name: etl_catalog_prod
+  max_concurrent_runs: 20
+  worker_type: G.2X
+  number_of_workers: 10
+
+# CloudWatch Configuration
+cloudwatch:
+  log_retention_days: 90
+  alarm_email: ops-team@example.com
+
+# Step Functions Configuration
+step_functions:
+  log_level: ERROR
+  tracing_enabled: true
+
+# Backup Configuration
+backup:
+  enabled: true
+  retention_days: 35
+
+# Tags
+tags:
+  Project: event-driven-etl-api
+  Environment: prod
+  ManagedBy: cdk
+  CostCenter: engineering
+  Compliance: required
